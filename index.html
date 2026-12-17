@@ -394,6 +394,9 @@
         <label class="field"><span>Note for the shop <small>optional</small></span>
           <textarea name="note" rows="2" maxlength="300"></textarea></label>
 
+        <!-- Bot trap: hidden from people, bots fill it in -->
+        <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+
         <div class="checkout-total"><span>Total</span><strong id="checkout-total">0đ</strong></div>
         <button id="place-order" type="submit" class="primary-btn wide">Place order</button>
       </form>
@@ -409,6 +412,7 @@
         </div>
 
         <div id="done-send">
+          <p id="done-problem" class="banner" hidden></p>
           <p class="done-step"><strong>One last step:</strong> send your order to Berrymoon so we can confirm it.</p>
           <button id="btn-zalo" class="primary-btn wide">Send via Zalo</button>
           <div class="done-alt">

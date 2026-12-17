@@ -753,3 +753,5 @@ footer {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, .fade-in { opacity: 1; transform: none; }
 }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.done .banner { text-align: left; }
