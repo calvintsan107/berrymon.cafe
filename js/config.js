@@ -24,14 +24,14 @@ window.BM_CONFIG = {
     { id: 'delivery', label: 'Delivery', hint: 'Delivered to your address' },
   ],
 
+  // If you rename or add one, add the same label to PAYMENTS in apps-script/Code.gs.
   paymentMethods: [
     { id: 'cash',     label: 'Cash' },
     { id: 'transfer', label: 'Bank transfer' },
   ],
 
-  // OPTIONAL: URL that receives orders as JSON (POST).
-  // Leave empty and customers send the order to the shop via Zalo / SMS.
-  // Later this can point to e.g. a Google Apps Script web app, Formspree,
-  // or your own backend, and orders arrive automatically.
+  // OPTIONAL: web app URL that receives orders automatically
+  // (see apps-script/SETUP.md). Leave empty and customers send the
+  // order to the shop via Zalo / SMS instead.
   orderEndpoint: '',
 };

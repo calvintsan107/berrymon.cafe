@@ -412,16 +412,24 @@
     const btn = $('#place-order');
     btn.disabled = true;
 
-    let sent = false;
+    let sent = false, problem = '';
     if (CFG.orderEndpoint) {
       btn.textContent = 'Sending…';
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 20000);
       try {
+        // text/plain keeps this a "simple" request, which Google Apps Script accepts cross-site
         const res = await fetch(CFG.orderEndpoint, {
           method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ ...order, text }),
+          body: JSON.stringify({ ...order, website: form.elements.website.value }),
+          signal: abort.signal,
         });
-        sent = res.ok;
+        const reply = await res.json().catch(() => ({}));
+        sent = res.ok && reply.ok === true;
+        if (!sent) problem = reply.message || '';
       } catch (err) { sent = false; }
+      clearTimeout(timer);
+      if (!sent && !problem) problem = "We couldn't reach the shop automatically.";
     }
     btn.disabled = false;
     btn.textContent = 'Place order';
@@ -433,11 +441,13 @@
       localStorage.setItem('berrymoon.orders.v1', JSON.stringify(hist.slice(0, 20)));
     } catch (err) { /* ignore */ }
 
-    showDone(order, text, sent);
+    showDone(order, text, sent, problem);
     cart.clear();
   }
 
-  function showDone(order, text, sent) {
+  function showDone(order, text, sent, problem) {
+    $('#done-problem').hidden = !problem;
+    $('#done-problem').textContent = problem ? `${problem} You can still send your order to us below.` : '';
     $('#done-code').textContent = '#' + order.code;
     $('#done-total').textContent = BM.formatVND(order.total);
     $('#done-sent').hidden = !sent;
